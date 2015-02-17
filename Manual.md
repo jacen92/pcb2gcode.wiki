@@ -158,8 +158,8 @@ insert these commands at the end of the probing sequence, replacing the standard
 
 These options govern the general behavior of **pcb2gcode**:
 
-**--optimize** <br>
-Optimize output gcode, reducing its output size up to 40%, while accepting a little loss of precision
+**--optimise** <br>
+optimise output gcode, reducing its output size up to 95%, while accepting a very little loss of precision
 
 **--dpi** _dpi_ <br>
 resolution used internally (defaults to 1000)
