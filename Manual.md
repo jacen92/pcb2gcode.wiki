@@ -130,7 +130,7 @@ The autoleveller feature allows you to mill your project on a surface that isn't
  * Initial probing, where the machine "probes" a grid of points and save their heights
  * Actual milling, identical to the standard process, but with an additional Z-correction (based on a bilinear interpolation of the probed points)
 
-Unfortunately each control software (LinuxCNC, Mach3, ...) uses different gcodes for the probing, the parameters and the macros, therefore the output gcode won't be software-independent, and you have to choose the used software with the proper argument. The autoleveller feature is currently (27/01/2014) EXPERIMENTAL, especially the Mach3, Mach4 and TurboCNC softwares, which are also UNTESTED. Please provide a feedback on the software page. Mach4 and LinuxCNC support macro calls, therefore the corrisponding gcode is ~30% smaller.
+Unfortunately each control software (LinuxCNC, Mach3, ...) uses different gcodes for the probing, the parameters and the macros, therefore the output gcode won't be software-independent, and you have to choose the used software with the proper argument.
 
 **--al-front** <br>
 enable the autoleveller for the front side
@@ -139,7 +139,7 @@ enable the autoleveller for the front side
 enable the autoleveller for the back side
 
 **--software** _software_ <br>
-the height probing commands are different from software to software. Use this option to select the used software; currently supported softwares are LinuxCNC, Mach3, Mach4 and TurboCNC
+the height probing commands are different from software to software. Use this option to select the used software; currently supported softwares are _LinuxCNC_, _Mach3_, _Mach4_ and _custom_. With _custom_ you can specify _al-probecode_, _al-probevar_ and _al-setzzero_, in order to generate gcode for an unsupported software. For compatibility reasons, the custom gcode is much bigger (3-4 times) than the gcode for a supported software.
 
 **--al-x** _unit_ <br>
 the width of the probing on the X axis. Higher values increase the levelling precision but also increases the probing time (but not the milling time)
@@ -155,6 +155,15 @@ insert these commands at the start of the probing sequence. You can use this arg
 
 **--al-probe-off** _command(s)_ <br>
 insert these commands at the end of the probing sequence, replacing the standard M0 command. You can use this argument to add a M64/M65 command (LinuxCNC) to automatically disable the probe tool. Use a dollar sign ($) to insert a newline
+
+**--al-probecode** _code_ <br>
+custom Z probe code. For example, LinuxCNC uses _G38.2_ while Mach3, Mach4 and TurboCNC use _G31_. If unspecified, _G31_ will be used. This option is relevant only when **--software**=_custom_
+
+**--al-probevar** _number_ <br>
+custom Z probe code result variable. For example, LinuxCNC uses _5063_ while Mach3, Mach4 and TurboCNC use _2002_. If unspecified, _2002_ will be used. This option is relevant only when **--software**=_custom_
+
+**--al-setzzero** _code_ <br>
+custom gcode for setting the actual height as the zero of the Z axis. For example, LinuxCNC uses _G10 L20 P0 Z0_ while Mach3, Mach4 and TurboCNC use _G92 Z0_. If unspecified, _G92 Z0_ will be used. This option is relevant only when **--software**=_custom_
 
 These options govern the general behavior of **pcb2gcode**:
 
