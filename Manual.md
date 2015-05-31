@@ -171,7 +171,7 @@ These options govern the general behavior of **pcb2gcode**:
 optimise output gcode, reducing its output size up to 95%, while accepting a very little loss of precision
 
 **--dpi** _dpi_ <br>
-resolution used internally (defaults to 1000)
+resolution used internally (defaults to 1000). If the software freezes during the layer exporting, try to increasethe dpi value. Sane values for dpi are 1000/2000 for through-hole PCBs and 2000/4000 dpi for SMD PCBs.
 
 **--mirror-absolute** <br>
 mirror operations on the back side along the Y axis instead of the board center, which is the default
