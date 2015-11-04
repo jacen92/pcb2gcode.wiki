@@ -1,5 +1,5 @@
 ### NOMBRE
-pcb2gcode - command-line tool for engraving PCBs using CNCs
+pcb2gcode - herramienta de línea de comandos para los grabar PCB utilizando una CNC
 
 ### SINOPSIS
 **pcb2gcode** \[options\]
@@ -7,7 +7,7 @@ pcb2gcode - command-line tool for engraving PCBs using CNCs
 ### DESCRIPTION
 Este manual de documentos de páginas brevemente el comando pcb2gcode.
 
-pcb2gcode es un programa que toma los archivos producidos normalmente por PCB (placa de circuito impreso) el diseño de herramientas, en particular, Gerber (RS-274X) y Excellon (una variante RS-274C) archivos como analizada por gerbv, y produce archivos que se pueden utilizar para controlar una CNC (control numérico por ordenador) fresadora. Estos archivos están en formato de código G (RS-274D / NGC) que se pueden leer, por ejemplo, por el sistema de EMC2 linuxcnc.
+pcb2gcode es un programa que toma los archivos producidos normalmente para PCB (placa de circuito impreso), en particular Gerber (RS-274X) y Excellon (una variante RS-274C) archivos como analizada por gerbv, y los convierte a archivos que se pueden frezar en una CNC (control numérico por ordenador). Estos archivos están en formato de código G (RS-274D / NGC), este puede ser leido por ejemplo, por el sistema de EMC2 linuxcnc.
 
 Cuando se ejecutan estos archivos, una herramienta de grabado se utiliza para eliminar la superficie de una placa de circuito de cobre, creando así zonas aisladas. En otro paso, los agujeros se perforan en el tablero en las posiciones adecuadas, y se pueden cortar en otro paso. (Para cada paso, se crea un archivo de salida separada.)
 
@@ -20,7 +20,7 @@ En lugar de pasar todas las opciones en la línea de comandos, casi todas las op
 A no ser configurado de otra manera, los valores numéricos están en unidades de pulgadas y pulgadas/minuto. Cuando la opción --metric se da, están en mm y mm/minuto.
 
 **--front** _filename.gbr_ <br>
-Grabe la parte frontal de acuerdo con el archivo dado (típicamente usado en tablas de dos caras).
+Grabe la parte frontal de acuerdo con el archivo dado (típicamente usado en placas de dos caras).
 
 **--back** _filename.gbr_ <br>
 Grabe la parte de atrás de acuerdo con el archivo dado.
@@ -35,10 +35,10 @@ Convertir el archivo dado (que contiene tamaños de perforación y posiciones) a
 archivo gcode de comienzo, insertada al principio como un comentario. Todo el paréntesis redondo se convertirá en paréntesis en ángulo (debido a las limitaciones de comentarios gcode). Usted puede usar esto para incluir el encabezado de la licencia en la parte superior de los archivos de salida gcode.
 
 **--preamble** _filename.ngc_ <br>
-archivo preámbulo gcode, inserta en el comienzo
+archivo preliminar de gcode, para agregar gcode a voluntad
 
 **--postamble** _filename.ngc_ <br>
-archivo postámbulo gcode, insertada antes M9 y M2
+archivo cola de gcode, insertada antes M9 y M2
 
 **--g64** _unit_ <br>
 máxima desviación de la trayectoria de la herramienta, esta opción anula cálculo interno
@@ -48,7 +48,7 @@ Por cada opción "**--x**" que tiene un nombre de archivo, hay una opción **--x
 Los parámetros que definen el grabado son:
 
 **--zwork** _unit_ <br>
-coordenada Z a la que graba
+coordenada Z en la que graba
 
 **--zsafe** _unit_ <br>
 Coordenada Z para lo movimiento libre entre los pasos de grabado
