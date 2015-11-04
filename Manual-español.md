@@ -1,7 +1,7 @@
-### NAME
+### NOMBRE
 pcb2gcode - command-line tool for engraving PCBs using CNCs
 
-### SYNOPSIS
+### SINOPSIS
 **pcb2gcode** \[options\]
 
 ### DESCRIPTION
@@ -63,12 +63,12 @@ velocidad mintras graba (revoluciones por minuto)
 distancia en la que el movimiento de la herramienta será principio de los contornos en el archivo Gerber para ser grabado. Si esta distancia no puede ser satisfecha porque las áreas de cobre están demasiado cerca, una advertencia se imprimirá y la línea se dibuja entre las áreas. Este comportamiento puede ser utilizado para obtener las áreas de estilo de Voronoi (maximo cobre); Basta con establecer el desplazamiento en un valor grande (como 2.5mm).
 
 **--extra-passes** _number_ <br>
-el número de pasadas aislamiento adicionales. Para cada camino suplementario, el grabado es repetido con la anchura de compensación aumentó a media su valor original, creando el más amplio aislamiento áreas.
+número de aislamiento para cada pasadas adicional, el grabado se repite con el ancho de desplazamiento aumentado en la mitad de su valor original, la creación de áreas de aislamiento más amplios.
 
 Los parámetros que definen la perforación son:
 
 **--zdrill** _unit_ <br>
-El valor de z abajo al cual será taladrado
+El valor de Z para perforar la placa
 
 **--zchange** _unit_ <br>
 Coordenada de z para movimientos con la cabeza de taladro
@@ -83,7 +83,7 @@ velocidad de huso durante perforación (revoluciones por minuto)
 Con la opción **- milldrill**, la cabeza molida será usada taladrar los agujeros en el PCB. Se esconde al tamaño de la cabeza molida será taladrado con regularidad (posiblemente creando un agujero más grande que intencionado), otros agujeros son creados por moviendo la cabeza en círculos que usan la comida y parámetros infeed usados en el recorte. 
 
 **--drill-front** <br>
-use las coordenadas del lado superior para perforar en vez de las coordenadas del lado inferior.
+usar las coordenadas de la parte frontal para la perforación en lugar de las coordenadas de la parte trasera
 
 **--onedrill** <br>
 use sólo un tamaño de perforación.
@@ -91,116 +91,117 @@ use sólo un tamaño de perforación.
 **--nog81** <br>
 sustituya G81 por G0+G1. Esta opción hace el gcode compatible con el final bajo cnc reguladores (como grbl), pero también lo hace más grande y menos limpio
 
-El recorte de contorno toma otro juego de opciones:
+Esquema de corte da un conjunto de opciones:
 
 **--cutter-diameter** _unit_ <br>
 ascienda a media del cual el camino de instrumento es el principio de la forma en el archivo de contorno
 
 **--zcut** _unit_ <br>
-Coordenada de z que indica donde el contorno que corta finales
+Z coordenada que indica dónde cortar el contorno extremos
 
 **--cut-feed** _unit/minute_ <br>
-feed rate at which outline cutting takes place (horizontal speed)
+avance con el cual se lleva a cabo el corte de esquema (velocidad horizontal)
 
 **--cut-speed** _rpm_ <br>
-spindle speed during outline cutting (rounds per minute)
+velocidad del cabezal durante el corte de contorno (revoluciones por minuto)
 
 **--cut-infeed** _unit_ <br>
-maximum Z distance that is cut away in a single pass (positive value; if less then zcut's value, there will be more than one pass)
+distancia máxima Z que se corta distancia en una sola pasada (valor positivo, si menos entonces el valor de ZCUT, habrá más de una pasada)
 
 **--fill-outline** <a name="fill-outline"></a><br>
-If **--fill-outline** is given, it is assumed that the outline file contains not a polygon but a closed chain of lines. The board will be cut along the centres of these lines.
+Si se da **--fill-outline**, se supone que el archivo de contorno no contiene un polígono, pero una cadena cerrada de líneas. La junta será cortado a lo largo de los centros de estas líneas.
 
 **--outline-width** _unit_ <br>
-thickness of the lines that form the outline (if **--fill-outline** is given)
+grosor de las líneas que forman el contorno (si **--fill-outline** esta activado)
 
 **--cut-front** <br>
-cut from the front side. Default is from the back side
+cortar desde el lado frontal. El valor predeterminado es de la parte trasera
+
 
 **--bridges** _unit_ <br>
-add bridges with the given width to the outline cut. **--bridgesnum** bridges will be created for each outline closed line. This option requires **--optimise**
+añadir puentes con el ancho dado a la corte de contorno. puentes **--bridgesnum** se crearán para cada esquema cerrado de línea. Esta opción requiere  **--optimise**
 
 **--zbridges** _unit_ <br>
-bridges heigth (Z-coordinates while engraving bridges, default to zsafe)
+puentes heigth (Z coordenadas, mientras que los puentes de grabado, de forma predeterminada a zsafe)
 
 **--bridgesnum** _number_ <br>
-sets the numer of bridges to be created (**--bridgesnum** bridges for each closed line)
+establece el numer de puentes que se creará (puentes **--bridgesnum** para cada línea cerrada)
 
-The autoleveller feature allows you to mill your project on a surface that isn't at exactly the same height in every point. To use the autoleveller feature you need a probe tool connected to your machine. The autoleveller process is composed by two parts:
+La característica autoleveller le permite molino de su proyecto en una superficie que no es exactamente a la misma altura en cada punto. Para utilizar la función autoleveller necesita una herramienta sonda conectada a su máquina. El proceso autoleveller está compuesta por dos partes:
 
- * Initial probing, where the machine "probes" a grid of points and save their heights
- * Actual milling, identical to the standard process, but with an additional Z-correction (based on a bilinear interpolation of the probed points)
+ * Sondeo inicial, donde las máquinas "sondas" una cuadrícula de puntos y guardar sus alturas
+ * Fresado Actual, idéntico al proceso estándar, pero con una Z-corrección adicional (basado en una interpolación bilineal de los puntos con sonda)
 
-Unfortunately each control software (LinuxCNC, Mach3, ...) uses different gcodes for the probing, the parameters and the macros, therefore the output gcode won't be software-independent, and you have to choose the used software with the proper argument.
+Desafortunadamente cada software de control (LinuxCNC, Mach3, ...) utiliza diferentes gcodes para el sondeo, los parámetros y las macros, por lo tanto el gcode salida no ser independiente de software, y usted tiene que elegir el software que se utiliza con el argumento adecuado.
 
 **--al-front** <br>
-enable the autoleveller for the front side
+habilitar la autoleveller para el lado frontal
 
 **--al-back** <br>
-enable the autoleveller for the back side
+permitir que el autoleveller para el lado trasero
 
 **--software** _software_ <br>
-the height probing commands are different from software to software. Use this option to select the used software; currently supported softwares are _LinuxCNC_, _Mach3_, _Mach4_ and _custom_. With _custom_ you can specify _al-probecode_, _al-probevar_ and _al-setzzero_, in order to generate gcode for an unsupported software. For compatibility reasons, the custom gcode is much bigger (3-4 times) than the gcode for a supported software.
+la altura de sondeo comandos son diferentes de software para el software. Utilice esta opción para seleccionar el software utilizado; softwares compatibles actualmente son _LinuxCNC_, _Mach3_, _Mach4_ y la personalizada. Con personalizada que puede especificar al-probecode, al-probevar y al-setzzero, a fin de generar gcode un software compatible. Por razones de compatibilidad, el gcode costumbre es mucho más grande (3-4 veces) que la gcode para un software compatible.
 
 **--al-x** _unit_ <br>
-the width of the probing on the X axis. Higher values increase the levelling precision but also increases the probing time (but not the milling time)
+la anchura de la palpación en el eje X. Los valores más altos aumentan la precisión de nivelación, pero también aumenta el tiempo de sondaje (pero no el tiempo de molienda)
 
 **--al-y** _unit_ <br>
-the width of the probing on the Y axis. Higher values increase the levelling precision but also increases the probing time (but not the milling time)
+la anchura de la palpación en el eje Y. Los valores más altos aumentan la precisión de nivelación, pero también aumenta el tiempo de sondaje (pero no el tiempo de molienda)
 
 **--al-probefeed** _unit/second_ <br>
-probe speed on the Z axis. Higher values decrease the probing time but also increase the wear of the probing tool
+sondear la velocidad en el eje Z. Los valores más altos disminuyen el tiempo de sondeo, pero también aumentan el desgaste de la herramienta de sondeo
 
 **--al-probe-on** _command(s)_ <br>
-insert these commands at the start of the probing sequence. You can use this argument to add a M64/M65 command (LinuxCNC) to automatically enable the probe tool. Use a at sign (@) to insert a newline
+insertar estos comandos en el inicio de la secuencia de sondeo. Puede utilizar este argumento para añadir un comando M64/M65 (LinuxCNC) para activar automáticamente la herramienta de la sonda. Utilice un símbolo de arroba (@) para insertar un salto de línea
 
 **--al-probe-off** _command(s)_ <br>
-insert these commands at the end of the probing sequence, replacing the standard M0 command. You can use this argument to add a M64/M65 command (LinuxCNC) to automatically disable the probe tool. Use a dollar sign ($) to insert a newline
+insertar estos comandos en el final de la secuencia de sondeo, reemplazando el comando estándar M0. Puede utilizar este argumento para añadir un comando M64 / M65 (LinuxCNC) para desactivar automáticamente la herramienta de la sonda. Use un signo de dólar ($) para insertar un salto de línea
 
 **--al-probecode** _code_ <br>
-custom Z probe code. For example, LinuxCNC uses _G38.2_ while Mach3, Mach4 and TurboCNC use _G31_. If unspecified, _G31_ will be used. This option is relevant only when **--software**=_custom_
+código de la sonda Z personalizado. Por ejemplo, LinuxCNC utiliza G38.2 mientras Mach3, Mach4 y TurboCNC utilizan G31. Si no se especifica, se utilizará G31. Esta opción sólo es relevante cuando **--software**=_custom_
 
 **--al-probevar** _number_ <br>
-custom Z probe code result variable. For example, LinuxCNC uses _5063_ while Mach3, Mach4 and TurboCNC use _2002_. If unspecified, _2002_ will be used. This option is relevant only when **--software**=_custom_
+variable de resultado Código sonda personalizada Z. Por ejemplo, utiliza LinuxCNC 5063 mientras Mach3, Mach4 y TurboCNC utilizan 2002. Si no se especifica, 2.002 serán utilizados. Esta opción sólo es relevante cuando **--software**=_custom_
 
 **--al-setzzero** _code_ <br>
-custom gcode for setting the actual height as the zero of the Z axis. For example, LinuxCNC uses _G10 L20 P0 Z0_ while Mach3, Mach4 and TurboCNC use _G92 Z0_. If unspecified, _G92 Z0_ will be used. This option is relevant only when **--software**=_custom_
+gcode personalizado para ajustar la altura real como el cero del eje Z. Por ejemplo, LinuxCNC utiliza G10 L20 P0 Z0 mientras Mach3, Mach4 y TurboCNC utilizan G92 Z0. Si no se especifica, se utilizará G92 Z0. Esta opción sólo es relevante cuando **--software**=_custom_
 
-These options govern the general behavior of **pcb2gcode**:
+Estas opciones gobiernan el comportamiento general de **pcb2gcode**:
 
 **--optimise** <br>
-optimise output gcode, reducing its output size up to 95%, while accepting a very little loss of precision
+optimizar gcode de salida, reduciendo su tamaño hasta la salida a 95%, mientras que la aceptación de una muy poca pérdida de precisión
 
 **--dpi** _dpi_ <br>
-resolution used internally (defaults to 1000). If the software freezes during the layer exporting, try to increasethe dpi value. Sane values for dpi are 1000/2000 for through-hole PCBs and 2000/4000 dpi for SMD PCBs.
+resolución utilizada internamente (por defecto es 1000). Si el software se congela durante el exportador capa, trate de increasethe dpi valor. Valores Sane de dpi son para 1000/2000 a través de hoyos PCB y 2000/4000 dpi para PCB SMD.
 
 **--mirror-absolute** <br>
-mirror operations on the back side along the Y axis instead of the board center, which is the default
+operaciones de espejo en la parte trasera a lo largo del eje Y en lugar del centro de planchar, que es el predeterminado
 
 **--svg** <br>
-output SVG file (EXPERIMENTAL)
+Imagen SVG salida (EXPERIMENTAL)
 
 **--metric** <br>
-use metric units for parameters. Does not affect output code
+utilizar unidades métricas para los parámetros. No afecta a la salida código
 
 **--metricoutput** <br>
-use metric units for output code
+utilizar unidades métricas de código de salida
 
 **--zero-start** <br>
-set the starting point of the project at (0,0). With this option, the projet will be between (0,0) and (max_x_value, max_y_value) (positive values)
+establecer el punto de partida del proyecto en (0,0). Con esta opción, el projet será entre (0,0) y (max_x_value, max_y_value) (valores positivos)
 
-The only options that can't be used in the _millproject_ file are the common ones and noconfigfile: 
+Las únicas opciones que no se pueden utilizar en el archivo millproject son los más comunes y noconfigfile:
 
 **--noconfigfile** <br>
-Disable the parsing of the millproject file. Use this option if you want to manually pass all the arguments as command line parameters
+Deshabilitar el análisis del archivo millproject. Utilice esta opción si desea pasar manualmente todos los argumentos como parámetros de línea de comandos
 
 **-?, --help** <br>
-Show summary of options.
+Mostrar resumen de las opciones.
 
 **-v, --version** <br>
-Show version of program.
+Ver versión del programa.
 
-### SEE ALSO
+### VER TAMBIÉN
 **gerbv**(1),
 **pcb**(1).
 
