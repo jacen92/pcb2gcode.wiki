@@ -2,48 +2,48 @@
 pcb2gcode - herramienta de línea de comandos para los grabar PCB utilizando una CNC
 
 ### SINOPSIS
-**pcb2gcode** \[options\]
+**pcb2gcode** \[opciones\]
 
 ### DESCRIPTION
-Este manual de documentos de páginas brevemente el comando pcb2gcode.
+Este manual describe brevemente el comando pcb2gcode.
 
-pcb2gcode es un programa que toma los archivos producidos normalmente para PCB (placa de circuito impreso), en particular Gerber (RS-274X) y Excellon (una variante RS-274C) archivos como analizada por gerbv, y los convierte a archivos que se pueden frezar en una CNC (control numérico por ordenador). Estos archivos están en formato de código G (RS-274D / NGC), este puede ser leido por ejemplo, por el sistema de EMC2 linuxcnc.
+pcb2gcode es un programa que toma los archivos producido para un PCB (placa de circuito impreso), en particular: _Gerber_ (RS-274X) y _Excellon_ (variante RS-274C) realizado por gerbv entre otros programas, y los convierte a archivos que se pueden frezar en una CNC (control numérico por ordenador). Estos archivos están en formato de **código G** ( RS-274D / NGC), estos pueden ser leido por ejemplo, por el sistema de EMC2 linuxcnc.
 
-Cuando se ejecutan estos archivos, una herramienta de grabado se utiliza para eliminar la superficie de una placa de circuito de cobre, creando así zonas aisladas. En otro paso, los agujeros se perforan en el tablero en las posiciones adecuadas, y se pueden cortar en otro paso. (Para cada paso, se crea un archivo de salida separada.)
+Cuando se ejecutan estos archivos, una herramienta de grabado se utiliza para eliminar la superficie de una placa de circuito de cobre, creando así zonas aisladas. En otro paso, los agujeros se perforan en el tablero en las posiciones adecuadas, y en otro paso se puede recortar la placa. Para cada paso, se crea un archivo de salida separado.
 
 ### OPCIONES
 
-Este programa siguen la sintaxis de línea de comandos GNU, con opciones largas comenzando con dos guiones ('--'). Un resumen de las opciones se incluye a continuación.
+Este programa sigue la sintaxis de línea de comandos GNU, con opciones largas comenzando con dos guiones ('--'). Un resumen de las opciones se incluye a continuación.
 
-En lugar de pasar todas las opciones en la línea de comandos, casi todas las opciones se pueden almacenar en un archivo llamado **millproject**. Allí, las opciones se dan uno por línea como pares opción=valor (sin los dos guiones), y pueden ser separados por líneas en blanco y comentaron (todo después de un carácter '#' se trata como un comentario). Las opciones que no tienen un argumento (como métrica) se introducen como opción=true u opción=1.
+En lugar de pasar todas las opciones en la línea de comandos, casi todas las opciones se pueden almacenar en un archivo llamado **millproject**. Allí, las opciones se escriben una por línea _opción=valor_ (sin los dos guiones), y pueden ser separados por líneas en blanco y comentarios (estos deben comentar con el carácter '#'). Las opciones que no tienen un argumento (como metric) se introducen como _opción=true_ u _opción=1_.
 
 A no ser configurado de otra manera, los valores numéricos están en unidades de pulgadas y pulgadas/minuto. Cuando la opción --metric se da, están en mm y mm/minuto.
 
-**--front** _filename.gbr_ <br>
-Grabe la parte frontal de acuerdo con el archivo dado (típicamente usado en placas de dos caras).
+**--front** _archivo.gbr_ <br>
+Archivo de grabado de la parte frontal, típicamente usado en placas de dos caras.
 
-**--back** _filename.gbr_ <br>
-Grabe la parte de atrás de acuerdo con el archivo dado.
+**--back** _archivo.gbr_ <br>
+Archivo de grabado de la parte de atrás.
 
-**--outline** _filename.gbr_ <br>
-Cortar la junta a la forma expuesta en el archivo dado. Normalmente, sólo hay un polígono en este archivo Gerber. Alternativamente, este archivo puede contener una cadena de línea cerrada (ver **--fill-outline**).
+**--outline** _archivo.gbr_ <br>
+Archivo de corte de la placa. Normalmente, sólo hay un polígono en este archivo Gerber. Alternativamente, este archivo puede contener una cadena de línea cerrada (ver **--fill-outline**).
 
-**--drill** _filename.cnc_ <br>
-Convertir el archivo dado (que contiene tamaños de perforación y posiciones) a G-code.
+**--drill** _archivo.cnc_ <br>
+Archivo de perforación que contiene tamaños de perforación y posiciones.
 
-**--preamble-text** _filename_ <br>
-archivo gcode de comienzo, insertada al principio como un comentario. Todo el paréntesis redondo se convertirá en paréntesis en ángulo (debido a las limitaciones de comentarios gcode). Usted puede usar esto para incluir el encabezado de la licencia en la parte superior de los archivos de salida gcode.
+**--preamble-text** _archivo_ <br>
+Texto que se agrega al inicio del archivo podemos agregar nuestros creditos y licencias como comentarios. 
 
-**--preamble** _filename.ngc_ <br>
-archivo preliminar de gcode, para agregar gcode a voluntad
+**--preamble** _archivo.ngc_ <br>
+Cabecera del archivo para insertar **código G** al inicio de nuestro archivo, en este archivo se pueden agregar código especial que necesite nuestra maquina.
 
-**--postamble** _filename.ngc_ <br>
-archivo cola de gcode, insertada antes M9 y M2
+**--postamble** _archivo.ngc_ <br>
+Cola del archivo para insertar **código G** al final del archivo (antes M9 y M2) de nuestro archivo, en este archivo se pueden agregar código especial que necesite nuestra maquina.
 
-**--g64** _unit_ <br>
-máxima desviación de la trayectoria de la herramienta, esta opción anula cálculo interno
+**--g64** _valor_ <br>
+Máxima desviación de la trayectoria de la herramienta.
 
-Por cada opción "**--x**" que tiene un nombre de archivo, hay una opción **--x-output** que especifica dónde se guarda el código G resultante, el impago de x.gbr. En lugar de dar el nombre de cada archivo de salida, la opción **--basename** se puede utilizar; el nombre base se utilizará como un prefijo a los nombres de archivo de salida por defecto. También puede especificar el directorio de salida con **--output-dir**; si no se especifica, los archivos de salida se creará en el directorio actual.
+Por cada opción "**--x**" que tiene un nombre de archivo, hay una opción **--x-output** que especifica dónde se guarda el **código G** resultante, el impago de x.gbr. En lugar de dar el nombre de cada archivo de salida, la opción **--basename** se puede utilizar; el nombre base se utilizará como un prefijo a los nombres de archivo de salida por defecto. También puede especificar el directorio de salida con **--output-dir**; si no se especifica, los archivos de salida se creará en el directorio actual.
 
 Los parámetros que definen el grabado son:
 
@@ -51,7 +51,7 @@ Los parámetros que definen el grabado son:
 coordenada Z en la que graba
 
 **--zsafe** _unit_ <br>
-Coordenada Z para lo movimiento libre entre los pasos de grabado
+coordenada Z para lo movimiento libre entre los pasos de grabado
 
 **--mill-feed** _unit/minute_ <br>
 velocidad de grabado (la velocidad horizontal)
