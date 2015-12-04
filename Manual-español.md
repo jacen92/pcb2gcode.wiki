@@ -1,5 +1,5 @@
 ### NOMBRE
-pcb2gcode - herramienta de línea de comandos para los grabar PCB utilizando una CNC
+pcb2gcode - herramienta de línea de comandos para grabar PCB utilizando una CNC
 
 ### SINOPSIS
 **pcb2gcode** \[opciones\]
@@ -54,10 +54,10 @@ coordenada Z en la que graba
 coordenada Z para lo movimiento libre entre los pasos de grabado
 
 **--mill-feed** _unit/minute_ <br>
-velocidad de grabado (la velocidad horizontal)
+velocidad de avance para grabado (la velocidad horizontal)
 
 **--mill-speed** _rpm_ <br>
-velocidad mintras graba (revoluciones por minuto)
+velocidad de giro de la herramienta para grabar (revoluciones por minuto)
 
 **--offset** _unit_ <br>
 distancia en la que el movimiento de la herramienta será principio de los contornos en el archivo Gerber para ser grabado. Si esta distancia no puede ser satisfecha porque las áreas de cobre están demasiado cerca, una advertencia se imprimirá y la línea se dibuja entre las áreas. Este comportamiento puede ser utilizado para obtener las áreas de estilo de Voronoi (maximo cobre); Basta con establecer el desplazamiento en un valor grande (como 2.5mm).
@@ -74,10 +74,10 @@ El valor de Z para perforar la placa
 Coordenada de z para movimientos con la cabeza de taladro
 
 **--drill-feed** _unit/minute_ <br>
-velocidad de incidencia para perforar (velocidad vertical)
+velocidad de avance para perforar (velocidad vertical)
 
 **--drill-speed** _rpm_ <br>
-velocidad de huso durante perforación (revoluciones por minuto)
+velocidad de giro de la herramienta durante perforación (revoluciones por minuto)
 
 **--milldrill** <br>
 Con la opción **- milldrill**, la cabeza molida será usada taladrar los agujeros en el PCB. Se esconde al tamaño de la cabeza molida será taladrado con regularidad (posiblemente creando un agujero más grande que intencionado), otros agujeros son creados por moviendo la cabeza en círculos que usan la comida y parámetros infeed usados en el recorte. 
