@@ -127,18 +127,18 @@ puentes heigth (Z coordenadas, mientras que los puentes de grabado, de forma pre
 **--bridgesnum** _number_ <br>
 establece el numer de puentes que se creará (puentes **--bridgesnum** para cada línea cerrada)
 
-La característica autoleveller le permite molino de su proyecto en una superficie que no es exactamente a la misma altura en cada punto. Para utilizar la función autoleveller necesita una herramienta sonda conectada a su máquina. El proceso autoleveller está compuesta por dos partes:
+La característica autoleveller le permite maquinar su proyecto, en una superficie que no es exactamente a la misma altura en cada punto. Para utilizar la función autoleveller necesita una herramienta sonda conectada a su máquina. El proceso autoleveller está compuesta por dos partes:
 
- * Sondeo inicial, donde las máquinas "sondas" una cuadrícula de puntos y guardar sus alturas
- * Fresado Actual, idéntico al proceso estándar, pero con una Z-corrección adicional (basado en una interpolación bilineal de los puntos con sonda)
+ * Sondeo inicial, donde la máquina "sondea" una cuadrícula de puntos y guardar sus alturas
+ * Fresado Actual, idéntico al proceso estándar, pero con una Z-corrección adicional (basado en una interpolación bilineal de los puntos sondeados)
 
-Desafortunadamente cada software de control (LinuxCNC, Mach3, ...) utiliza diferentes gcodes para el sondeo, los parámetros y las macros, por lo tanto el gcode salida no ser independiente de software, y usted tiene que elegir el software que se utiliza con el argumento adecuado.
+Desafortunadamente cada software de control (LinuxCNC, Mach3, ...) utiliza diferentes codigos G para el sondeo, los parámetros y las macros, por lo tanto el codigo G de salida no sera independiente dell software, y usted tiene que elegir el software que se utiliza con el argumento adecuado.
 
 **--al-front** <br>
 habilitar la autoleveller para el lado frontal
 
 **--al-back** <br>
-permitir que el autoleveller para el lado trasero
+permitir que el autoleveller para el lado de fondo
 
 **--software** _software_ <br>
 la altura de sondeo comandos son diferentes de software para el software. Utilice esta opción para seleccionar el software utilizado; softwares compatibles actualmente son _LinuxCNC_, _Mach3_, _Mach4_ y la personalizada. Con personalizada que puede especificar al-probecode, al-probevar y al-setzzero, a fin de generar gcode un software compatible. Por razones de compatibilidad, el gcode costumbre es mucho más grande (3-4 veces) que la gcode para un software compatible.
