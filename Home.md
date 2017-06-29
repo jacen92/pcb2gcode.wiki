@@ -6,4 +6,4 @@ I use M107 command to turn OFF the laser and M106 S255 to turn it ON because my 
 
 Output has been tested with the firmware of my uDelta
 
-I also work on a cmake version of this project to have a library instead of a complete program (even if the program which used the lib is build).
+I also work on a cmake version of this project to have a library instead of a complete program (even if the program which used the lib is built).
